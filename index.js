@@ -6,14 +6,14 @@
  * @returns {boolean} whether the wizard can cast the spell
  */
 function canCastSpell(isSpellPrepared, hasScroll) {
-  // TODO 
-  // OR (||) 
+  // TODO
+  // OR (||)
   return isSpellPrepared || hasScroll;
 }
-console.log(canCastSpell(true, false)); 
-console.log(canCastSpell(false, true));  
-console.log(canCastSpell(true, true));   
-console.log(canCastSpell(false, false)); //when both is false it returns false b/c not prepared also have no scroll 
+console.log(canCastSpell(true, false));
+console.log(canCastSpell(false, true));
+console.log(canCastSpell(true, true));
+console.log(canCastSpell(false, false)); //when both is false it returns false b/c not prepared also have no scroll
 
 /**
  * A creature is hidden from an observer if it is actively hiding
@@ -104,11 +104,11 @@ function getProficiencyBonus(level, rank) {
   return level + rank;
 }
 
-console.log(getProficiencyBonus (0, 0));
-console.log(getProficiencyBonus(0, 2));
-console.log(getProficiencyBonus(0, 4));
-console.log(getProficiencyBonus(0, 6));
-console.log(getProficiencyBonus(0, 8));
+console.log(getProficiencyBonus("untrained ", 0));
+console.log(getProficiencyBonus("trained ", 2));
+console.log(getProficiencyBonus("expert ", 4));
+console.log(getProficiencyBonus("master ", 6));
+console.log(getProficiencyBonus("legendary ", 8));
 
 /**
  * A creature can get a bonus to its armor class (AC) by taking cover.
@@ -122,8 +122,20 @@ console.log(getProficiencyBonus(0, 8));
  */
 function getCoverBonus(behindObstacle, takingCover) {
   // TODO
-  return behindObstacle > takingCover;
+  if (!behindObstacle) {
+    return 0;
+  } 
+  if (takingCover) {
+    return 4;
+  }
+
+  return 2;
 }
+
+console.log(getCoverBonus(false, true));
+console.log(getCoverBonus(true, false));
+console.log(getCoverBonus(true, true));
+console.log(getCoverBonus(false, false));
 
 /**
  * A creature's current hit points (HP) is reduced by taking damage.
@@ -139,7 +151,21 @@ function getCoverBonus(behindObstacle, takingCover) {
  */
 function getRemainingHp(maxHp, currentHp, damage) {
   // TODO
+  if (damage >= (maxHp * 2)){
+    return -1;
+  }
+const remainingHP= currentHp - damage;
+
+if (remainingHP <=0) {
+  return 0
 }
+return remainingHP
+
+}
+
+console.log(getRemainingHp(40, 15, 80));
+console.log(getRemainingHp(20, 15, 18));
+console.log(getRemainingHp(20, 15, 5));
 
 /**
  * All creatures can see in bright light.
