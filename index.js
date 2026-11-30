@@ -177,7 +177,26 @@ console.log(getRemainingHp(20, 15, 5));
  */
 function canSee(light, vision) {
   // TODO
+if (light === "bright") {
+  return true;
 }
+
+if (light === "dark") {
+  return vision=== "low-light" || vision === "dark";
+}
+
+if (light === "dark") {
+  return vision === "dark";
+}
+  return false;
+}
+
+console.log(doesStrikeCrit("bright", "average"));
+console.log(doesStrikeCrit("dim", "average"));
+console.log(doesStrikeCrit("dim", "low-light"));
+console.log(doesStrikeCrit("dark", "low-light"));
+console.log(doesStrikeCrit("dark", "dark"));
+
 
 /**
  * A strike deals damage if it hits, unless the strike is a critical hit,
@@ -191,4 +210,19 @@ function canSee(light, vision) {
  */
 function getStrikeDamage(attack, ac, damage) {
   // TODO
+if (attack >= ac + 10){
+return damage *2;
 }
+
+if (attack >= ac) {
+  return damage;
+}
+return 0;
+}
+
+console.log(getStrikeDamage(20, 25, 10));
+console.log(getStrikeDamage(25, 25, 10));
+console.log(getStrikeDamage(30, 25, 10));
+console.log(getStrikeDamage(35, 25, 10));
+
+
